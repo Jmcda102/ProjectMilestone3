@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<!--
+  File: quiz.html
+  Page: Quiz
+  Project: IT 3203 Web Development
+  Author: Julien McDaniel
+  Purpose: 10-question self-check quiz on HTTP. Logic is in quiz.js.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Self-check quiz on the evolution of HTTP.">
+  <title>Quiz | The Evolution of HTTP</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- defer runs the script after the page loads -->
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">HTTP</span>
+        <span class="brand-name">The Evolution of HTTP</span>
+      </a>
+      <!-- Menu button: only visible on small screens (see styles.css) -->
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-menu">Menu</button>
+      <nav class="main-menu" id="main-menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-http-works.html">How HTTP Works</a></li>
+          <li><a href="http-versions.html">HTTP Versions</a></li>
+          <li><a href="https-security.html">HTTPS and Security</a></li>
+          <li><a href="key-concepts.html">Key Concepts</a></li>
+          <li><a href="references.html">References</a></li>
+          <li><a href="quiz.html" class="active">Quiz</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container quiz-page">
+    <h1>HTTP Self-Check Quiz</h1>
+    <p>Answer all 10 questions. You have <strong>10 minutes</strong>. You need <strong>70% (7 of 10)</strong> to pass. Each question is worth 1 point.</p>
+
+    <!-- Timer box. quiz.js updates the time every second -->
+    <p id="quiz-timer">Time remaining: <span id="time-left">10:00</span></p>
+    <p id="timer-message" role="status"></p>
+
+    <!-- Results show here after submit -->
+    <section id="results" hidden></section>
+
+    <form id="quiz-form">
+      <!-- Fill in the blank questions -->
+      <fieldset class="question" id="q1">
+        <legend>1. HTTP stands for HyperText Transfer ________.</legend>
+        <input type="text" name="q1" aria-label="Question 1 answer" autocomplete="off">
+        <p class="feedback"></p>
+      </fieldset>
+
+      <fieldset class="question" id="q2">
+        <legend>2. The default port number for HTTPS is ________.</legend>
+        <input type="text" name="q2" aria-label="Question 2 answer" autocomplete="off">
+        <p class="feedback"></p>
+      </fieldset>
+
+      <!-- Multiple choice questions, one correct answer each -->
+      <fieldset class="question" id="q3">
+        <legend>3. Who created HTTP?</legend>
+        <label><input type="radio" name="q3" value="a"> Bill Gates</label>
+        <label><input type="radio" name="q3" value="b"> Tim Berners-Lee</label>
+        <label><input type="radio" name="q3" value="c"> Steve Jobs</label>
+        <label><input type="radio" name="q3" value="d"> Vint Cerf</label>
+        <p class="feedback"></p>
+      </fieldset>
+
+      <fieldset class="question" id="q4">
+        <legend>4. Which HTTP method is mainly used to request data from a server?</legend>
+        <label><input type="radio" name="q4" value="a"> GET</label>
+        <label><input type="radio" name="q4" value="b"> POST</label>
+        <label><input type="radio" name="q4" value="c"> DELETE</label>
+        <label><input type="radio" name="q4" value="d"> PUT</label>
+        <p class="feedback"></p>
+      </fieldset>
+
+      <fieldset class="question" id="q5">
+        <legend>5. What does the status code 404 mean?</legend>
+        <label><input type="radio" name="q5" value="a"> OK</label>
+        <label><input type="radio" name="q5" value="b"> Server error</label>
+        <label><input type="radio" name="q5" value="c"> Not Found</label>
+        <label><input type="radio" name="q5" value="d"> Moved Permanently</label>
+        <p class="feedback"></p>
+      </fieldset>
+
+      <fieldset class="question" id="q6">
+        <legend>6. Which HTTP version runs on top of QUIC instead of TCP?</legend>
+        <label><input type="radio" name="q6" value="a"> HTTP/1.0</label>
+        <label><input type="radio" name="q6" value="b"> HTTP/1.1</label>
+        <label><input type="radio" name="q6" value="c"> HTTP/2</label>
+        <label><input type="radio" name="q6" value="d"> HTTP/3</label>
+        <p class="feedback"></p>
+      </fieldset>
+
+      <fieldset class="question" id="q7">
+        <legend>7. What main feature did HTTP/2 add?</legend>
+        <label><input type="radio" name="q7" value="a"> Multiplexing many requests on one connection</label>
+        <label><input type="radio" name="q7" value="b"> The GET method</label>
+        <label><input type="radio" name="q7" value="c"> Status codes</label>
+        <label><input type="radio" name="q7" value="d"> Plain text only messages</label>
+        <p class="feedback"></p>
+      </fieldset>
+
+      <fieldset class="question" id="q8">
+        <legend>8. What protocol does HTTPS use to encrypt data?</legend>
+        <label><input type="radio" name="q8" value="a"> FTP</label>
+        <label><input type="radio" name="q8" value="b"> TLS</label>
+        <label><input type="radio" name="q8" value="c"> DNS</label>
+        <label><input type="radio" name="q8" value="d"> SMTP</label>
+        <p class="feedback"></p>
+      </fieldset>
+
+      <fieldset class="question" id="q9">
+        <legend>9. HTTP is called "stateless." What does that mean?</legend>
+        <label><input type="radio" name="q9" value="a"> It never uses the internet</label>
+        <label><input type="radio" name="q9" value="b"> It only works in one country</label>
+        <label><input type="radio" name="q9" value="c"> Each request is handled on its own, with no memory of past requests</label>
+        <label><input type="radio" name="q9" value="d"> It cannot send images</label>
+        <p class="feedback"></p>
+      </fieldset>
+
+      <!-- Multi-select question, more than one correct answer -->
+      <fieldset class="question" id="q10">
+        <legend>10. Which of these are HTTP request methods? (Select all that apply)</legend>
+        <label><input type="checkbox" name="q10" value="GET"> GET</label>
+        <label><input type="checkbox" name="q10" value="POST"> POST</label>
+        <label><input type="checkbox" name="q10" value="SEND"> SEND</label>
+        <label><input type="checkbox" name="q10" value="PUT"> PUT</label>
+        <label><input type="checkbox" name="q10" value="FETCH"> FETCH</label>
+        <p class="feedback"></p>
+      </fieldset>
+
+      <div class="quiz-buttons">
+        <button type="submit" class="button" id="submit-btn">Submit Quiz</button>
+        <button type="reset" class="button button-outline">Retake Quiz</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Site footer: the same on every page, includes the class project note -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">The Evolution of HTTP</p>
+        <p>A research site on how the web's main protocol has changed from 1991 to today.</p>
+      </div>
+      <div>
+        <p class="footer-title">Pages</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-http-works.html">How HTTP Works</a></li>
+          <li><a href="http-versions.html">HTTP Versions</a></li>
+          <li><a href="https-security.html">HTTPS and Security</a></li>
+          <li><a href="key-concepts.html">Key Concepts</a></li>
+          <li><a href="references.html">References</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Class Project</p>
+        <p>This site is a class project for
+          <a href="https://ksuweb.github.io/IT3203/">IT 3203 Web Development</a>
+          at Kennesaw State University.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Julien McDaniel</p>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>

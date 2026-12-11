@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<!--
+  File: http-versions.html
+  Page: HTTP Versions
+  Project: IT 3203 Web Development, Milestone 1
+  Author: Julien McDaniel
+  Purpose: The history of HTTP versions from 0.9 to HTTP/3.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The history of HTTP versions from 0.9 to HTTP/3.">
+  <title>HTTP Versions | The Evolution of HTTP</title>
+  <!-- One shared style sheet for the whole site -->
+  <link rel="stylesheet" href="styles.css">
+  <!-- One shared script for the whole site -->
+  <script src="script.js" defer></script>
+</head>
+<body id="top">
+  <!-- Site header: logo and main menu, the same on every page -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">HTTP</span>
+        <span class="brand-name">The Evolution of HTTP</span>
+      </a>
+      <!-- Menu button: only visible on small screens (see styles.css) -->
+      <button class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="main-menu">Menu</button>
+      <nav class="main-menu" id="main-menu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-http-works.html">How HTTP Works</a></li>
+          <li><a href="http-versions.html" class="active">HTTP Versions</a></li>
+          <li><a href="https-security.html">HTTPS and Security</a></li>
+          <li><a href="key-concepts.html">Key Concepts</a></li>
+          <li><a href="references.html">References</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Page banner with the page title and a short summary -->
+  <div class="page-banner">
+    <div class="container">
+      <p class="eyebrow">Topic 2</p>
+      <h1>HTTP Versions</h1>
+      <p class="lead">The basic idea of a request and a response has stayed the same since 1991, but each new version made the web faster and able to handle more content.</p>
+    </div>
+  </div>
+
+  <!-- Two column layout (CSS grid): main content and sidebar -->
+  <div class="container page-layout">
+    <main class="content">
+        <section id="overview" class="content-section">
+          <h2>Timeline Overview</h2>
+          <figure class="figure">
+            <img src="images/version-timeline.svg" alt="Timeline of HTTP versions from HTTP/0.9 in 1991 to HTTP/3 in 2022" width="640" height="170">
+            <figcaption>Figure 3. HTTP version timeline.</figcaption>
+          </figure>
+        </section>
+
+        <section id="history" class="content-section">
+          <h2>Version by Version</h2>
+          <ol class="timeline">
+            <li class="timeline-item">
+              <p class="year">1991</p>
+              <h3>HTTP/0.9</h3>
+              <p>Tim Berners-Lee created the first version at CERN. It had only one method, GET, and could only return plain HTML. There were no headers and no status codes.</p>
+            </li>
+            <li class="timeline-item">
+              <p class="year">1996</p>
+              <h3>HTTP/1.0</h3>
+              <p>HTTP/1.0 added headers, status codes, and the ability to send files other than HTML, such as images. A new connection was opened for every single request, which was slow.</p>
+            </li>
+            <li class="timeline-item">
+              <p class="year">1997</p>
+              <h3>HTTP/1.1</h3>
+              <p>HTTP/1.1 became the standard for almost 20 years. It added persistent connections so one connection could be reused, the Host header so many websites could share one server, and better caching. Its main weakness was that requests on a connection still had to wait in line. This is called head of line blocking.</p>
+            </li>
+            <li class="timeline-item">
+              <p class="year">2015</p>
+              <h3>HTTP/2</h3>
+              <p>HTTP/2 was based on Google's SPDY project. It sends data in binary frames and uses multiplexing, so many requests and responses can travel over one connection at the same time. It also compresses headers to save space.</p>
+            </li>
+            <li class="timeline-item">
+              <p class="year">2022</p>
+              <h3>HTTP/3</h3>
+              <p>HTTP/3 runs on QUIC instead of TCP. QUIC uses UDP and has encryption built in. If one packet is lost, only that stream waits, not the whole connection. It also connects faster and handles network changes better, such as moving from Wi-Fi to cellular data.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section id="compare" class="content-section">
+          <h2>Version Comparison</h2>
+          <div class="table-wrap">
+            <table class="data-table">
+              <caption>Table 2. Comparison of major HTTP versions</caption>
+              <thead>
+                <tr><th>Version</th><th>Year</th><th>Transport</th><th>Main Improvement</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>HTTP/0.9</td><td>1991</td><td>TCP</td><td>First simple GET request</td></tr>
+                <tr><td>HTTP/1.0</td><td>1996</td><td>TCP</td><td>Headers, status codes, more file types</td></tr>
+                <tr><td>HTTP/1.1</td><td>1997</td><td>TCP</td><td>Persistent connections, Host header</td></tr>
+                <tr><td>HTTP/2</td><td>2015</td><td>TCP</td><td>Multiplexing, header compression</td></tr>
+                <tr><td>HTTP/3</td><td>2022</td><td>QUIC (UDP)</td><td>Faster setup, less blocking</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Previous and next page links -->
+        <div class="pager">
+          <a class="pager-link" href="how-http-works.html">&larr; How HTTP Works</a>
+          <a class="pager-link" href="https-security.html">HTTPS and Security &rarr;</a>
+        </div>
+    </main>
+
+    <!-- Sidebar: links to each section on this page -->
+    <aside class="sidebar">
+      <div class="side-panel">
+        <h2>On This Page</h2>
+        <ol>
+            <li><a href="#overview">Timeline Overview</a></li>
+            <li><a href="#history">Version by Version</a></li>
+            <li><a href="#compare">Version Comparison</a></li>
+        </ol>
+      </div>
+      <div class="side-panel side-note">
+        <h2>Explore</h2>
+        <p>New to HTTP? Start with <a href="how-http-works.html">How HTTP Works</a>, then read the <a href="key-concepts.html">Key Concepts</a>.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Site footer: the same on every page, includes the class project note -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <p class="footer-title">The Evolution of HTTP</p>
+        <p>A research site on how the web's main protocol has changed from 1991 to today.</p>
+      </div>
+      <div>
+        <p class="footer-title">Pages</p>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="how-http-works.html">How HTTP Works</a></li>
+          <li><a href="http-versions.html">HTTP Versions</a></li>
+          <li><a href="https-security.html">HTTPS and Security</a></li>
+          <li><a href="key-concepts.html">Key Concepts</a></li>
+          <li><a href="references.html">References</a></li>
+          <li><a href="quiz.html">Quiz</a></li>
+          <li><a href="about.html">About</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-title">Class Project</p>
+        <p>This site is a class project for
+          <a href="https://ksuweb.github.io/IT3203/">IT 3203 Web Development</a>
+          at Kennesaw State University.</p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; 2026 Julien McDaniel</p>
+      <p><a href="#top">Back to top</a></p>
+    </div>
+  </footer>
+</body>
+</html>
